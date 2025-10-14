@@ -78,18 +78,13 @@ class FSQ(nn.Module):
        
     
     def loss(self, x_hat, x):
-        
-
         mask_ = x > 0
         recon_loss = ((x - x_hat)**2 * mask_.float()).sum(dim=tuple(range(1, x.dim()))) \
              / (mask_.sum(dim=tuple(range(1, x.dim()))) + 1e-6)
         recon_loss = recon_loss.mean() # l2 loss
      
-   
-
         # recon_loss2 = self.percep_loss_func[0](x_hat * mask_, x * mask_)
-   
-       
+          
         losses = {
             'loss_rec': recon_loss,
             # 'loss_rec2': recon_loss2 * 0.1,
@@ -146,7 +141,7 @@ class FSQ(nn.Module):
 
         if is_img_or_video:
             codes = rearrange(codes, 'b ... d -> b d ...')
-
+        codes = codes.to(torch.float16) # 保持精度和原本的codes相同
         return codes
 
         
